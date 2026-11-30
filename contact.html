@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; Quotes — Cortec® Middle East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-hero" id="pageHero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+    <h1>Talk to our engineers</h1>
+    <p>Request a quote, a datasheet, a free sample or a technical webinar. We reply within one working day.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap form-grid">
+    <!-- Sends via the visitor's email app. Swap the action for Formspree / your backend when going live. -->
+    <form class="form" id="contactForm">
+      <div><label>Full name</label><input name="name" required></div>
+      <div><label>Company</label><input name="company"></div>
+      <div><label>Email</label><input type="email" name="email" required></div>
+      <div><label>Phone</label><input type="tel" name="phone"></div>
+      <div><label>Country</label>
+        <select name="country"><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Oman</option><option>Kuwait</option><option>Bahrain</option><option>Egypt</option><option>Other</option></select></div>
+      <div><label>Enquiry type</label>
+        <select name="type"><option>Product quote</option><option>Free sample</option><option>Datasheet / SDS</option><option>Request a webinar</option><option>Engineering &amp; field service</option></select></div>
+      <div class="full"><label>Subject</label><input name="subject" id="subject"></div>
+      <div class="full"><label>Message</label><textarea name="message" placeholder="Products, quantities, application, site location…"></textarea></div>
+      <div class="full"><button class="btn btn-dark">Send enquiry →</button></div>
+    </form>
+    <div class="info-card">
+      <h3>Cortec® Middle East</h3>
+      <div><small>Address</small>2411 Tower B, Jafza One<br>Jebel Ali Freezone, Dubai, UAE</div>
+      <div><small>Phone</small><a href="tel:+97144340669">+971 4 434 0669</a></div>
+      <div><small>Fax</small>+971 4 434 0668</div>
+      <div><small>Email</small><a href="mailto:inquiries@cortec-me.com">inquiries@cortec-me.com</a></div>
+      <div style="border:0"><small>Corporate</small><a href="https://www.cortecvci.com" target="_blank" rel="noopener">cortecvci.com</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+boot("Contact");
+$("#pageHero").style.backgroundImage = `url('${img("heroSlide4")}')`;
+const s = new URLSearchParams(location.search).get("subject"); if(s) $("#subject").value = s;
+$("#contactForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = [...f.entries()].map(([k,v])=>`${k}: ${v}`).join("\n");
+  location.href = `mailto:inquiries@cortec-me.com?subject=${encodeURIComponent(f.get("type")+" — "+(f.get("subject")||"Website enquiry"))}&body=${encodeURIComponent(body)}`;
+  toast("Opening your email app…");
+});
+</script>
+</body>
+</html>

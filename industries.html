@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industries — Cortec® Middle East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-hero" id="pageHero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Industries</div>
+    <h1>Corrosion solutions for every industry</h1>
+    <p>From storage tanks and rigs to concrete structures and aircraft — choose your industry to see the products engineered for it.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="collections wide" id="inds"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap" id="apps"></div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+boot("Industries");
+$("#pageHero").style.backgroundImage = `url('${img("parallaxApps")}')`;
+$("#inds").innerHTML = INDUSTRIES.map(i=>`
+  <a href="shop.html?ind=${i.id}" class="coll reveal" style="background-image:url('${img(i.image)}')">
+    <div class="coll-in"><div><h3>${i.name}</h3><p>${i.sub} · ${PRODUCTS.filter(p=>p.ind.includes(i.id)).length} products</p></div><span class="arrow">→</span></div>
+  </a>`).join("");
+
+const apps = [
+  {img:"equipmentPr", eyebrow:"Equipment preservation", title:"Keep equipment as-new during storage and construction delays.",
+   text:"VpCI® technology forms a molecular barrier against oxygen and electrolytes. Emitters slowly release inhibitor molecules, and bio-based VpCI® paper protects inventory from moisture.", ind:"power-water"},
+  {img:"corrologic", eyebrow:"Aboveground storage tanks", title:"Stop soil-side corrosion under tank floors.",
+   text:"CorroLogic® VpCI® treatment protects tank bottom plates where cathodic protection is ineffective or not applicable.", ind:"oil-gas"},
+  {img:"mfgBenefit", eyebrow:"Manufacturing industries", title:"Biobased protection for metalworking.",
+   text:"Cortec® Integrated Solutions is a system of USDA certified biobased products for metalworking industries — from cleaning and rust removal to in-process and shipping protection.", ind:"manufacturing"},
+  {img:"aviation", eyebrow:"Aviation", title:"Preserve aircraft and engines while grounded.",
+   text:"VpCI® products protect airframes, engines and components during storage and maintenance with easy removal before return to service.", ind:"aviation"},
+];
+$("#apps").innerHTML = apps.map((a,i)=>`
+  <div class="show reveal ${i%2?'flip':''}">
+    <div class="show-media" style="background-image:url('${img(a.img)}')"></div>
+    <div class="show-body">
+      <div class="eyebrow" style="color:#9fd67a">${a.eyebrow}</div>
+      <h3>${a.title}</h3><p>${a.text}</p>
+      <div><a href="shop.html?ind=${a.ind}" class="btn btn-light">Shop ${indName(a.ind)} →</a></div>
+    </div>
+  </div>`).join("");
+observe();
+</script>
+</body>
+</html>

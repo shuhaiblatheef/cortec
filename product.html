@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Cortec® Middle East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="crumbs" style="color:var(--muted);padding-top:30px" id="crumbs"></div>
+  <div class="pdp" id="pdp"></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">You may also need</div><h2>Related products</h2></div>
+      <a href="shop.html" class="link-arrow" id="relLink">View All →</a></div>
+    <div class="grid" id="related"></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+boot("Shop");
+const id = new URLSearchParams(location.search).get("id") || PRODUCTS[0].id;
+const pr = PRODUCTS.find(p=>p.id===id) || PRODUCTS[0];
+const cat = CATEGORIES.find(c=>c.id===pr.cat);
+document.title = `${pr.name} — Cortec® Middle East`;
+
+const gallery = [productImage(pr), ...pr.ind.map(i=>img(INDUSTRIES.find(x=>x.id===i).image))].slice(0,4);
+let size = 0, qty = 1;
+
+$("#crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${cat.id}">${cat.name}</a> / ${pr.name}`;
+$("#pdp").innerHTML = `
+  <div class="pdp-media">
+    <div class="pdp-main"><img id="mainImg" src="${gallery[0]}" alt="${pr.name}"><div class="code">${pr.name}</div></div>
+    <div class="pdp-thumbs">${gallery.map((g,i)=>`<button class="${i?'':'on'}" onclick="pick(${i},this)"><img src="${g}" alt=""></button>`).join("")}</div>
+  </div>
+  <div>
+    <div class="eyebrow">${cat.name}${pr.eco?' · 🌿 Eco':''}</div>
+    <h1>${pr.name}</h1>
+    <p class="desc">${pr.desc}</p>
+    <div class="price">${fmt(pr.price)}</div>
+    <div class="vat">${pr.price!=null?'Price from, excl. 5% VAT · Final price depends on pack size':'Pricing on request'}</div>
+    <div class="opt-label">Pack size</div>
+    <div class="sizes" id="sizes"></div>
+    <div class="buy">
+      <div class="stepper"><button onclick="setQty(-1)">−</button><b id="qty">1</b><button onclick="setQty(1)">+</button></div>
+      <button class="btn btn-dark" onclick="addToCart(pr.id, pr.sizes[size], qty); openCart()">Add to Cart</button>
+    </div>
+    <a class="btn btn-ghost full" style="margin-top:10px" href="contact.html?subject=${encodeURIComponent('Quote: '+pr.name)}">Request a bulk quote</a>
+    <div class="perks">
+      <div>🚚 <span>Dispatched from Jebel Ali Free Zone, Dubai</span></div>
+      <div>🛠️ <span>Free application advice from our engineers</span></div>
+      <div>📄 <span>Datasheet &amp; SDS available on request</span></div>
+    </div>
+    <div class="acc">
+      <details open><summary>Overview</summary><p>${pr.desc}</p></details>
+      <details><summary>Industries</summary><ul>${pr.ind.map(i=>`<li><a href="shop.html?ind=${i}" style="text-decoration:underline">${indName(i)}</a></li>`).join("")}</ul></details>
+      <details><summary>Documentation</summary><p>Technical datasheet, SDS and test reports are available for ${pr.name}. <a href="contact.html?subject=${encodeURIComponent('Datasheet: '+pr.name)}" style="text-decoration:underline">Request documents</a>.</p></details>
+      <details><summary>Shipping &amp; returns</summary><p>Shipped from Jebel Ali Free Zone across the UAE, GCC and North Africa. Delivery times and return terms are confirmed with your order.</p></details>
+    </div>
+  </div>`;
+
+function drawSizes(){ $("#sizes").innerHTML = pr.sizes.map((s,i)=>`<button class="${i===size?'on':''}" onclick="size=${i};drawSizes()">${s}</button>`).join(""); }
+function setQty(d){ qty=Math.max(1,qty+d); $("#qty").textContent=qty; }
+function pick(i,el){ $("#mainImg").src=gallery[i]; document.querySelectorAll(".pdp-thumbs button").forEach(b=>b.classList.remove("on")); el.classList.add("on"); }
+drawSizes();
+
+const related = PRODUCTS.filter(p=>p.cat===pr.cat && p.id!==pr.id).slice(0,3);
+$("#related").innerHTML = related.map(productCard).join("");
+$("#relLink").href = `shop.html?cat=${pr.cat}`;
+</script>
+</body>
+</html>

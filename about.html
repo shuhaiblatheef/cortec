@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Cortec® Middle East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page-hero" id="pageHero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / About</div>
+    <h1>The Cortec® story</h1>
+    <p>From a small garage in St. Paul, Minnesota to a global leader in environmentally responsible corrosion control.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="show reveal">
+      <div class="show-media cover" id="aboutImg"></div>
+      <div class="show-body">
+        <div class="eyebrow" style="color:#9fd67a">Cortec® Middle East</div>
+        <h3>Your regional partner in Dubai.</h3>
+        <p>Cortec® Middle East is the regional office of Cortec® Corporation, a leading manufacturer of environmentally friendly corrosion inhibitors. Our team of engineers serves the Middle East and North Africa from Jebel Ali Free Zone.</p>
+        <ul>
+          <li>VpCI® and MCI® technologies</li>
+          <li>Engineering and field service</li>
+          <li>Cortec® R&amp;D and ISO/IEC 17025 accredited testing</li>
+          <li>Asset integrity assurance</li>
+        </ul>
+        <div><a href="contact.html" class="btn btn-light">Request a webinar →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="parallax" id="who">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#9fd67a">Global reach</div>
+      <h2>World class corrosion solutions.</h2>
+      <p>Cortec® is the global leader in environmentally responsible VpCI® and MCI® corrosion control — developing cost-effective, user-friendly integrated solutions, with a growing line of USDA certified biobased products.</p>
+    </div>
+    <div class="nums">
+      <div><b>1977</b><span>Founded in Minnesota</span></div>
+      <div><b>400+</b><span>Products developed</span></div>
+      <div><b>60+</b><span>Patents</span></div>
+      <div><b>ISO</b><span>9001 · 14001 · 17025</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Our clients</div><h2>Trusted across the region</h2></div></div>
+    <div class="cats" id="clientGrid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))"></div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+boot("About");
+$("#pageHero").style.backgroundImage = `url('${img("heroSlide2")}')`;
+$("#aboutImg").style.backgroundImage = `url('${img("equipmentHero")}')`;
+$("#who").style.backgroundImage = `url('${img("parallaxWho")}')`;
+$("#clientGrid").innerHTML = CLIENT_LOGOS.map(c=>`<div style="background:var(--soft);border-radius:16px;display:grid;place-items:center;padding:18px;aspect-ratio:3/2"><img src="${img(c.path)}" alt="${c.name}" loading="lazy" style="max-height:64px"></div>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Cortec® Middle East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<section style="padding-top:50px">
+  <div class="wrap">
+    <div class="crumbs" style="color:var(--muted)"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Checkout</div>
+    <h1 style="font-size:clamp(36px,4vw,54px);margin:10px 0 40px">Checkout</h1>
+    <div class="form-grid">
+      <!-- Demo checkout. Connect Stripe, Telr, Network International or PayTabs here when going live. -->
+      <form class="form" id="checkout">
+        <div class="full"><div class="eyebrow">1 · Contact</div></div>
+        <div><label>Full name</label><input required></div>
+        <div><label>Company</label><input></div>
+        <div><label>Email</label><input type="email" required></div>
+        <div><label>Phone</label><input type="tel" required></div>
+        <div class="full" style="margin-top:14px"><div class="eyebrow">2 · Delivery</div></div>
+        <div class="full"><label>Address</label><input required></div>
+        <div><label>City</label><input required></div>
+        <div><label>Emirate / Country</label>
+          <select><option>Dubai</option><option>Abu Dhabi</option><option>Sharjah</option><option>Ajman</option><option>Ras Al Khaimah</option><option>Fujairah</option><option>Umm Al Quwain</option><option>GCC (outside UAE)</option></select></div>
+        <div><label>TRN (optional)</label><input placeholder="For VAT invoice"></div>
+        <div><label>PO number (optional)</label><input></div>
+        <div class="full" style="margin-top:14px"><div class="eyebrow">3 · Payment</div>
+          <div class="pay">
+            <label><input type="radio" name="pay" checked> Card</label>
+            <label><input type="radio" name="pay"> Apple Pay</label>
+            <label><input type="radio" name="pay"> Bank transfer</label>
+            <label><input type="radio" name="pay"> Purchase order</label>
+          </div>
+        </div>
+        <div class="full"><button class="btn btn-green full" style="margin-top:10px">Place order</button></div>
+      </form>
+      <aside class="summary">
+        <h3 style="font-size:22px;margin-bottom:14px">Order summary</h3>
+        <div id="lines"></div>
+        <div class="row" style="margin-top:16px"><span>Subtotal</span><span id="cSub"></span></div>
+        <div class="row"><span>VAT (5%)</span><span id="cVat"></span></div>
+        <div class="row"><span>Delivery</span><span id="cShip"></span></div>
+        <div class="row total"><span>Total</span><span id="cTot"></span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+boot("Shop");
+function summary(){
+  const t = cartTotals(), ship = t.sub >= 1500 || t.sub === 0 ? 0 : 75;
+  $("#lines").innerHTML = cart.length ? cart.map(l=>{const p=PRODUCTS.find(x=>x.id===l.id);return `<div class="line"><span>${l.q} × ${p.name}<br><small style="color:var(--muted)">${l.size}</small></span><b>${fmt(p.price*l.q)}</b></div>`}).join("")
+    : `<p style="color:var(--muted)">Your cart is empty. <a href="shop.html" style="text-decoration:underline">Shop products</a></p>`;
+  $("#cSub").textContent = fmt(t.sub); $("#cVat").textContent = fmt(t.vat);
+  $("#cShip").textContent = ship ? fmt(ship) : "Free"; $("#cTot").textContent = fmt(t.total + ship);
+}
+summary();
+$("#checkout").addEventListener("submit", e=>{
+  e.preventDefault();
+  if(!cart.length){ toast("Your cart is empty"); return; }
+  cart.length = 0; saveCart(); renderCart(); summary();
+  toast("Demo order placed — connect a payment gateway to go live");
+});
+</script>
+</body>
+</html>
