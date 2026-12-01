@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/images/brand/favicon.svg">
 <link rel="stylesheet" href="assets/css/style.css?v=4">
 <link rel="stylesheet" href="assets/css/card-magic.css?v=1">
-<link rel="stylesheet" href="assets/css/brand.css?v=1">
+<link rel="stylesheet" href="assets/css/brand.css?v=2">
 </head>
 <body>
 
@@ -215,7 +215,7 @@ function goSlide(i){
   $("#heroTitle").textContent = slides[i].title;
   $("#heroDots").innerHTML = slides.map((_,j)=>`<button class="${j===i?'on':''}" onclick="goSlide(${j})" aria-label="Slide ${j+1}"></button>`).join("");
 }
-goSlide(0); setInterval(()=>goSlide((si+1)%slides.length), 6500);
+goSlide(0); setInterval(()=>goSlide((si+1)%slides.length), 3000);
 
 /* clients marquee */
 const logos = CLIENT_LOGOS.map(c=>`<img src="${img(c.path)}" alt="${c.name}" loading="lazy">`).join("");
