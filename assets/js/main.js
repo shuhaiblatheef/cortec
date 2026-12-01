@@ -94,7 +94,7 @@ function renderCart(){
     ? `<div class="empty">Your cart is empty.<br><br><a class="btn btn-ghost" href="shop.html">Browse products</a></div>`
     : cart.map((l,i)=>{const pr=PRODUCTS.find(x=>x.id===l.id); return `
       <div class="item">
-        <a href="product.html?id=${pr.id}" class="thumb"><img src="${productImage(pr)}" alt=""></a>
+        <a href="product.html?id=${pr.id}" class="thumb ${hasPhoto(pr)?'photo':''}"><img src="${productImage(pr)}" alt=""></a>
         <div><h4>${pr.name}</h4><small>${l.size}</small>
           <div class="qty"><button onclick="changeQty(${i},-1)">−</button><b>${l.q}</b><button onclick="changeQty(${i},1)">+</button></div></div>
         <b>${fmt(pr.price*l.q)}</b>
@@ -109,9 +109,9 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
 function productCard(pr){
   return `
   <a href="product.html?id=${pr.id}" class="card">
-    <div class="media">
+    <div class="media ${hasPhoto(pr)?'photo':''}">
       <img src="${productImage(pr)}" alt="${pr.name}" loading="lazy">
-      <div class="code">${pr.name}</div>
+      ${hasPhoto(pr)?'':`<div class="code">${pr.name}</div>`}
       ${pr.tag?`<span class="tag ${pr.eco?'eco':''}">${pr.tag}</span>`:(pr.eco?`<span class="tag eco">Eco</span>`:"")}
       <button class="quick" onclick="event.preventDefault();addToCart('${pr.id}')">+ Add to Cart</button>
     </div>

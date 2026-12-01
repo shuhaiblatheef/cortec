@@ -162,9 +162,32 @@ const PRODUCTS = [
   p("ecoline-elp","EcoLine® ELP","lubricants",["manufacturing","oil-gas"],48,"Biodegradable, soy-based all-purpose lubricant and penetrant. Request a free sample.",S.aerosol,"Free sample",true),
 ];
 
-const FEATURED = ["vpci-126-hp-uv","ecoline-elp","mci-2005","vpci-369","vpci-101","vpci-337"];
+/* Products added with the studio lineup photo */
+PRODUCTS.push(
+  p("ecoair","EcoAir® Aerosol","rust",["manufacturing","oil-gas"],52,"Cortec® EcoAir® aerosol corrosion protection in a convenient spray can for quick, targeted application. Ask our team for the datasheet.",["Aerosol 400 ml","Box of 12"],"Aerosol"),
+  p("mci-2021","MCI®-2021","concrete",["construction"],640,"Surface-applied MCI® treatment for protecting reinforcement in existing concrete structures. Ask our team for the datasheet and coverage rates.",["Jerrycan 22 L","Drum 208 L"],"New"),
+);
 
-const productImage = pr => pr.id === "ecoline-elp" ? img("ecolineELP")
+/* Studio product photos (transparent PNG cut-outs) — assets/images/products/
+   w/h = cut-out size in px, used to keep true relative scale on the lineup shelf */
+const PHOTOS = {
+  "ecoair":        {file:"ecoair.png",        w:151, h:270},
+  "vpci-105":      {file:"vpci-105.png",      w:121, h:121},
+  "vpci-111":      {file:"vpci-111.png",      w:120, h:121},
+  "cor-pak-1-mul": {file:"cor-pak-1-mul.png", w:141, h:129},
+  "vpci-101":      {file:"vpci-101.png",      w:104, h:52},
+  "vpci-126":      {file:"vpci-126-blue.png", w:249, h:234},
+  "vpci-146":      {file:"vpci-146.png",      w:214, h:232},
+  "mci-2021":      {file:"mci-2021.png",      w:192, h:250},
+  "vpci-369":      {file:"vpci-369.png",      w:242, h:317},
+};
+const LINEUP = Object.keys(PHOTOS);   // shelf order, left → right
+
+const FEATURED = ["vpci-369","vpci-126","mci-2021","ecoline-elp","vpci-105","cor-pak-1-mul"];
+
+const hasPhoto = pr => !!PHOTOS[pr.id];
+const productImage = pr => PHOTOS[pr.id] ? "assets/images/products/" + PHOTOS[pr.id].file
+                         : pr.id === "ecoline-elp" ? img("ecolineELP")
                          : img(CATEGORIES.find(c=>c.id===pr.cat).image);
 const catName = id => (CATEGORIES.find(c=>c.id===id)||{}).name || id;
 const indName = id => (INDUSTRIES.find(c=>c.id===id)||{}).name || id;
