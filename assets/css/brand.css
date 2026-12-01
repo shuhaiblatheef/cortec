@@ -102,3 +102,9 @@ footer{background:var(--ink);color:#cfcfcf;border-radius:24px clamp(70px,10vw,16
 
 .toast i{color:var(--green-l)}
 ::selection{background:var(--green);color:#fff}
+
+/* client logos in full colour; quicker hero slides */
+.track img{filter:none;opacity:1}
+.track img:hover{transform:scale(1.06)}
+.track img{transition:transform .3s}
+.hero .slide{transition:opacity .8s ease,transform 4s linear}
