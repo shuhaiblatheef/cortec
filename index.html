@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://cortec-me.com/wp-content/uploads/2026/09/cortec-logo-scaled.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -39,6 +39,41 @@
   <p>Trusted by leading operators, contractors and manufacturers across the region</p>
   <div class="marquee"><div class="track" id="clientTrack"></div></div>
 </div>
+
+<!-- PRODUCT LINEUP SHOWCASE -->
+<section class="lineup" id="lineup">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">The Cortec® lineup</div><h2>One family.<br>Every metal protected.</h2>
+        <p>From a 400 ml aerosol to a 20 L pail — hover or swipe to explore, click to shop.</p></div>
+      <a href="shop.html" class="link-arrow">Shop the range →</a>
+    </div>
+    <div class="stage" id="stage">
+      <div class="stage-glow" id="stageGlow"></div>
+      <div class="shelf-scroll">
+        <div class="shelf" id="shelf"></div>
+      </div>
+      <div class="stage-floor"></div>
+    </div>
+    <div class="spec-bar" id="specBar">
+      <div class="spec-main">
+        <div class="spec-index" id="specIndex">01 / 09</div>
+        <div>
+          <div class="eyebrow" id="specCat"></div>
+          <h3 id="specName"></h3>
+          <p id="specDesc"></p>
+        </div>
+      </div>
+      <div class="spec-side">
+        <div class="spec-price" id="specPrice"></div>
+        <div class="spec-btns">
+          <a class="btn btn-ghost" id="specView" href="#">View details</a>
+          <button class="btn btn-dark" id="specAdd">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- MOST POPULAR -->
 <section>
@@ -158,8 +193,8 @@
   </div>
 </section>
 
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/main.js?v=3"></script>
 <script>
 boot("Home");
 
@@ -180,6 +215,47 @@ goSlide(0); setInterval(()=>goSlide((si+1)%slides.length), 6500);
 /* clients marquee */
 const logos = CLIENT_LOGOS.map(c=>`<img src="${img(c.path)}" alt="${c.name}" loading="lazy">`).join("");
 $("#clientTrack").innerHTML = logos + logos;
+
+/* ---------- product lineup shelf ---------- */
+const totalW = LINEUP.reduce((s,id)=>s+PHOTOS[id].w,0);
+const maxH = Math.max(...LINEUP.map(id=>PHOTOS[id].h));
+$("#shelf").style.setProperty("--ratio", (maxH/totalW*100).toFixed(2)+"%");
+$("#shelf").innerHTML = LINEUP.map((id,i)=>{
+  const pr = PRODUCTS.find(p=>p.id===id), ph = PHOTOS[id];
+  return `<a href="product.html?id=${id}" class="sku" data-i="${i}" style="--w:${(ph.w/totalW*100).toFixed(3)}%;--d:${i*90}ms">
+    <span class="sku-tag"><b>${pr.name}</b><em>${fmt(pr.price)}</em></span>
+    <img src="${productImage(pr)}" alt="${pr.name}" draggable="false">
+  </a>`;}).join("");
+
+const skus = [...document.querySelectorAll(".sku")];
+let active = 0, hovering = false;
+function focusSku(i){
+  active = i;
+  const pr = PRODUCTS.find(p=>p.id===LINEUP[i]);
+  skus.forEach((s,j)=>s.classList.toggle("on", j===i));
+  $("#shelf").classList.add("has-focus");
+  $("#specIndex").textContent = String(i+1).padStart(2,"0")+" / "+String(LINEUP.length).padStart(2,"0");
+  $("#specCat").textContent = catName(pr.cat);
+  $("#specName").textContent = pr.name;
+  $("#specDesc").textContent = pr.desc;
+  $("#specPrice").innerHTML = fmt(pr.price) + (pr.price!=null?'<small>from, excl. VAT</small>':'');
+  $("#specView").href = "product.html?id="+pr.id;
+  $("#specAdd").onclick = ()=>addToCart(pr.id);
+  const sc = document.querySelector(".shelf-scroll");
+  if (sc.scrollWidth > sc.clientWidth + 4)
+    sc.scrollTo({left: skus[i].offsetLeft + skus[i].offsetWidth/2 - sc.clientWidth/2, behavior:"smooth"});
+  const r = skus[i].getBoundingClientRect(), sr = $("#stage").getBoundingClientRect();
+  $("#stageGlow").style.left = (r.left - sr.left + r.width/2) + "px";
+  const bar = $("#specBar"); bar.classList.remove("swap"); void bar.offsetWidth; bar.classList.add("swap");
+}
+skus.forEach((s,i)=>{
+  s.addEventListener("mouseenter",()=>{hovering=true;focusSku(i);});
+  s.addEventListener("focus",()=>focusSku(i));
+});
+$("#shelf").addEventListener("mouseleave",()=>hovering=false);
+setInterval(()=>{ if(!hovering && $("#stage").classList.contains("in")) focusSku((active+1)%LINEUP.length); }, 3200);
+new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ $("#stage").classList.add("in"); setTimeout(()=>focusSku(0),900); o.disconnect(); } }),{threshold:.3}).observe($("#stage"));
+window.addEventListener("resize",()=>focusSku(active));
 
 /* featured products */
 $("#featured").innerHTML = FEATURED.map(id=>productCard(PRODUCTS.find(p=>p.id===id))).join("");

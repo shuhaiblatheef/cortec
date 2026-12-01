@@ -6,7 +6,7 @@
 <title>Product — Cortec® Middle East</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -23,8 +23,8 @@
   </div>
 </section>
 
-<script src="assets/js/data.js?v=2"></script>
-<script src="assets/js/main.js?v=2"></script>
+<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/main.js?v=3"></script>
 <script>
 boot("Shop");
 const id = new URLSearchParams(location.search).get("id") || PRODUCTS[0].id;
@@ -38,8 +38,8 @@ let size = 0, qty = 1;
 $("#crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${cat.id}">${cat.name}</a> / ${pr.name}`;
 $("#pdp").innerHTML = `
   <div class="pdp-media">
-    <div class="pdp-main"><img id="mainImg" src="${gallery[0]}" alt="${pr.name}"><div class="code">${pr.name}</div></div>
-    <div class="pdp-thumbs">${gallery.map((g,i)=>`<button class="${i?'':'on'}" onclick="pick(${i},this)"><img src="${g}" alt=""></button>`).join("")}</div>
+    <div class="pdp-main ${hasPhoto(pr)?'photo':''}" id="pdpMain"><img id="mainImg" src="${gallery[0]}" alt="${pr.name}">${hasPhoto(pr)?'':`<div class="code">${pr.name}</div>`}</div>
+    <div class="pdp-thumbs">${gallery.map((g,i)=>`<button class="${i?'':'on'} ${i===0&&hasPhoto(pr)?'photo':''}" onclick="pick(${i},this)"><img src="${g}" alt=""></button>`).join("")}</div>
   </div>
   <div>
     <div class="eyebrow">${cat.name}${pr.eco?' · 🌿 Eco':''}</div>
@@ -69,7 +69,7 @@ $("#pdp").innerHTML = `
 
 function drawSizes(){ $("#sizes").innerHTML = pr.sizes.map((s,i)=>`<button class="${i===size?'on':''}" onclick="size=${i};drawSizes()">${s}</button>`).join(""); }
 function setQty(d){ qty=Math.max(1,qty+d); $("#qty").textContent=qty; }
-function pick(i,el){ $("#mainImg").src=gallery[i]; document.querySelectorAll(".pdp-thumbs button").forEach(b=>b.classList.remove("on")); el.classList.add("on"); }
+function pick(i,el){ $("#mainImg").src=gallery[i]; $("#pdpMain").classList.toggle("photo", i===0 && hasPhoto(pr)); document.querySelectorAll(".pdp-thumbs button").forEach(b=>b.classList.remove("on")); el.classList.add("on"); }
 drawSizes();
 
 const related = PRODUCTS.filter(p=>p.cat===pr.cat && p.id!==pr.id).slice(0,3);
