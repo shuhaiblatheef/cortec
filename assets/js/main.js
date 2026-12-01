@@ -7,10 +7,10 @@ const $ = s => document.querySelector(s);
 function renderChrome(active){
   const links = [["index.html","Home"],["shop.html","Shop"],["industries.html","Industries"],["about.html","About"],["contact.html","Contact"]];
   document.body.insertAdjacentHTML("afterbegin", `
-  <div class="announce">Free delivery across the UAE on orders over <b>AED 1,500</b> · Technical support from our Dubai engineering team</div>
+  <div class="announce"><b>Preserve to Perform</b> · Free UAE delivery on orders over AED 1,500 · Engineering support from Dubai</div>
   <header>
     <div class="wrap nav">
-      <a href="index.html" class="logo"><img src="${img("logo")}" alt="Cortec Middle East"></a>
+      <a href="index.html" class="logo"><img src="assets/images/brand/logo.svg" alt="Cortec Middle East"></a>
       <nav class="nav-links" id="navLinks">
         ${links.map(([h,t])=>`<a href="${h}" class="${active===t?'active':''}">${t}</a>`).join("")}
       </nav>
@@ -28,8 +28,8 @@ function renderChrome(active){
     <div class="wrap">
       <div class="foot-top">
         <div class="foot-brand">
-          <img src="${img("logoFooter")}" alt="Cortec Middle East" class="foot-logo">
-          <p>Protecting Industry. Preserving the Planet. Join our newsletter for product launches, webinars and 10% off your first online order.</p>
+          <img src="assets/images/brand/logo-white.svg" alt="Cortec Middle East" class="foot-logo">
+          <p>Your asset protection partner. Join our newsletter for product launches, webinars and 10% off your first online order.</p>
           <form class="news" onsubmit="event.preventDefault();toast('Thanks — you\\'re subscribed');this.reset()">
             <input type="email" placeholder="Your work email" required><button>Subscribe</button>
           </form>
@@ -49,7 +49,7 @@ function renderChrome(active){
         <span>© ${new Date().getFullYear()} Cortec® Middle East. All rights reserved.</span>
         <span><a href="about.html">About</a> · <a href="contact.html">Request a Webinar</a> · <a href="#">Privacy</a> · <a href="#">Terms</a></span>
       </div>
-      <div class="big-word">CORTEC</div>
+      <div class="big-word">Preserve to <em>Perform</em></div>
     </div>
   </footer>
 

@@ -17,13 +17,13 @@ const REMOTE = "https://cortec-me.com/wp-content/uploads/";
    Credits: Ej2FQy1W7z4 offshore rigs · 5YnMFzGwdMQ WORKSITE Ltd. · aO2NftwlCwc Nik Owens · YoQjyA44DL4 shraga kopstein */
 const UNSPLASH = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2400&q=80`;
 const HERO_SLIDES = [
-  { img: UNSPLASH("photo-1648555394313-494797ad48fc"), title: "Global Leaders in Corrosion Control Solutions",
+  { img: UNSPLASH("photo-1648555394313-494797ad48fc"), title: "Preserve to Perform.",
     credit: "https://unsplash.com/photos/Ej2FQy1W7z4" },
-  { img: UNSPLASH("photo-1562237548-1af9481f035a"), title: "Engineered Preservation for Capital Assets & Equipment",
+  { img: UNSPLASH("photo-1562237548-1af9481f035a"), title: "Keeping Performance Possible.",
     credit: "https://unsplash.com/photos/5YnMFzGwdMQ" },
   { img: UNSPLASH("photo-1582870355403-a7a69a3083d3"), title: "Stop Corrosion Before It Starts.",
     credit: "https://unsplash.com/photos/aO2NftwlCwc" },
-  { img: UNSPLASH("photo-1653280662710-1cac52cde6d7"), title: "MCI® — Longer-Lasting Concrete for the Gulf.",
+  { img: UNSPLASH("photo-1653280662710-1cac52cde6d7"), title: "Your Asset Protection Partner.",
     credit: "https://unsplash.com/photos/YoQjyA44DL4" },
 ];
 
@@ -182,6 +182,34 @@ const PHOTOS = {
   "vpci-369":      {file:"vpci-369.png",      w:242, h:317},
 };
 const LINEUP = Object.keys(PHOTOS);   // shelf order, left → right
+
+/* "After image" on card hover: the product in use. Free Unsplash photos (Unsplash License).
+   Product-specific first, then a fallback per category. */
+const USE_IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=90`;
+const IN_USE = {
+  "vpci-105":      {img: USE_IMG("photo-1780034766312-73825064806c"), label: "Inside electrical control panels"},
+  "vpci-111":      {img: USE_IMG("photo-1566417110090-6b15a06ec800"), label: "Inside switch boxes & enclosures"},
+  "vpci-101":      {img: USE_IMG("photo-1576446468729-7674e99608f5"), label: "Inside cabinets & breaker boxes"},
+  "vpci-126":      {img: "assets/images/in-use/vpci-126-shrink-wrap.jpg", label: "Shrink-wrapping machinery & equipment"},
+  "vpci-126-shrink":{img: "assets/images/in-use/vpci-126-shrink-wrap.jpg", label: "Shrink-wrapping machinery & equipment"},
+  "vpci-126-hp-uv": {img: "assets/images/in-use/vpci-126-shrink-wrap.jpg", label: "UV-stable shrink wrap for equipment"},
+  "vpci-146":      {img: USE_IMG("photo-1769355104335-acef3aa4c9b6"), label: "Wrapping equipment for storage & export"},
+  "cor-pak-1-mul": {img: USE_IMG("photo-1760842543713-108c3cadbba1"), label: "Electronics: PCs, TVs, watches"},
+  "mci-2021":      {img: USE_IMG("photo-1758448721043-2cc4eba0e483"), label: "Basement & car-park concrete"},
+  "vpci-369":      {img: USE_IMG("photo-1565954786194-d22abeaac3ae"), label: "Protecting machined metal parts"},
+  "ecoair":        {img: USE_IMG("photo-1563456021008-5cd6ac7c005d"), label: "Spray-on protection for engines"},
+  "ecoline-elp":   {img: USE_IMG("photo-1524514587686-e2909d726e9b"), label: "Lubricating gears & moving parts"},
+};
+const IN_USE_BY_CAT = {
+  emitters:   {img: USE_IMG("photo-1780034766312-73825064806c"), label: "Inside electrical enclosures"},
+  concrete:   {img: USE_IMG("photo-1758448721043-2cc4eba0e483"), label: "Car parks & concrete structures"},
+  packaging:  {img: USE_IMG("photo-1769355104335-acef3aa4c9b6"), label: "Packaging for storage & export"},
+  rust:       {img: USE_IMG("photo-1565954786194-d22abeaac3ae"), label: "Protecting metal parts"},
+  surface:    {img: USE_IMG("photo-1569968201228-01aebb252e80"), label: "Cleaning & preparing machinery"},
+  lubricants: {img: USE_IMG("photo-1524514587686-e2909d726e9b"), label: "Lubricating moving parts"},
+};
+const inUse = pr => IN_USE[pr.id] || IN_USE_BY_CAT[pr.cat] ||
+  (ind => ({img: img(ind.image), label: ind.name}))(INDUSTRIES.find(i => i.id === pr.ind[0]) || INDUSTRIES[0]);
 
 const FEATURED = ["vpci-369","vpci-126","mci-2021","ecoline-elp","vpci-105","cor-pak-1-mul"];
 
