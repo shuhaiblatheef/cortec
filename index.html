@@ -18,7 +18,7 @@
   <div class="hero-inner">
     <div>
       <div class="badge"><i></i> Official Cortec® store for the Middle East &amp; North Africa</div>
-      <h1 id="heroTitle">Protecting Industry. Preserving the Planet.</h1>
+      <h1 id="heroTitle">Global Leaders in Corrosion Control Solutions</h1>
       <p>Environmentally safe VpCI® and MCI® corrosion inhibitors for oil &amp; gas, construction, manufacturing, power and aviation — shipped from Jebel Ali Free Zone.</p>
       <div class="hero-ctas">
         <a href="shop.html" class="btn btn-light">Shop Products →</a>
@@ -164,11 +164,7 @@
 boot("Home");
 
 /* hero slideshow */
-const slides = [
-  {img:"heroSlide2", title:"Global Leaders in Corrosion Control Solutions"},
-  {img:"heroSlide4", title:"Engineered Preservation for Capital Assets & Equipment"},
-  {img:"heroMain",   title:"Protecting Industry. Preserving the Planet."},
-];
+const slides = HERO_SLIDES;
 const hero = $("#hero");
 slides.forEach((s,i)=>hero.insertAdjacentHTML("afterbegin",`<div class="slide" data-i="${i}" style="background-image:url('${img(s.img)}')"></div>`));
 let si = -1;

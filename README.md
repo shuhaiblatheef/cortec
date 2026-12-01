@@ -42,6 +42,8 @@ bash scripts/download-images.sh
 # then in assets/js/data.js:  const IMG_BASE = "local";
 ```
 
+The **landing-page hero slides** are new free photos from Unsplash (Unsplash License, free for commercial use), set in `HERO_SLIDES` in `data.js`. They always load from images.unsplash.com.
+
 cortec-me.com doesn't publish an individual photo for each product, so product cards use their category photo with the product name overlaid. To add real product shots, put them in `assets/images/` and update `productImage()` in `data.js`.
 
 ## ⚠️ Replace before going live
