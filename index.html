@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://cortec-me.com/wp-content/uploads/2026/09/cortec-logo-scaled.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -158,13 +158,14 @@
   </div>
 </section>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=2"></script>
+<script src="assets/js/main.js?v=2"></script>
 <script>
 boot("Home");
 
 /* hero slideshow */
-const slides = HERO_SLIDES;
+const slides = (typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length) ? HERO_SLIDES
+  : [{img:"https://images.unsplash.com/photo-1648555394313-494797ad48fc?auto=format&fit=crop&w=2400&q=80", title:"Global Leaders in Corrosion Control Solutions"}];
 const hero = $("#hero");
 slides.forEach((s,i)=>hero.insertAdjacentHTML("afterbegin",`<div class="slide" data-i="${i}" style="background-image:url('${img(s.img)}')"></div>`));
 let si = -1;
