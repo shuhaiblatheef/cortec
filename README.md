@@ -2,6 +2,15 @@
 
 Online store for **Cortec® Middle East** (Jebel Ali Free Zone, Dubai). Static HTML/CSS/JS with no build step. The layout is modelled on the Framer **Commerce** template (https://commerce.framer.media/). Product data and images come from https://cortec-me.com and https://www.cortecvci.com.
 
+## Brand
+
+Built to the **Cortec Middle East – Phase 1** brand guidelines (The Brand Company, 2026):
+- Logo: `assets/images/brand/` (`logo.svg` for light backgrounds, `logo-white.svg` for dark, `mark.svg` for the two-arrow "O", and `favicon.svg`)
+- Colours: Cortec Green `#009E58` · Core Charcoal `#2B2B2B` · Ash Gray `#D8D8D8`
+- Type: Zalando Sans Expanded (headlines) · Montserrat (body) · Verdana fallback
+- Messages: "Preserve to Perform", "Keeping Performance Possible", "Your Asset Protection Partner"
+- The brand layer is `assets/css/brand.css`, loaded last on every page.
+
 ## Pages
 
 | File | What it is |
