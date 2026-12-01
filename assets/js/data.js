@@ -13,6 +13,20 @@
 const IMG_BASE = "remote"; // "remote" = load from cortec-me.com · "local" = assets/images/
 const REMOTE = "https://cortec-me.com/wp-content/uploads/";
 
+/* Landing-page hero slides: free photos from Unsplash (Unsplash License — free for commercial use).
+   Credits: Ej2FQy1W7z4 offshore rigs · 5YnMFzGwdMQ WORKSITE Ltd. · aO2NftwlCwc Nik Owens · YoQjyA44DL4 shraga kopstein */
+const UNSPLASH = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=2400&q=80`;
+const HERO_SLIDES = [
+  { img: UNSPLASH("photo-1648555394313-494797ad48fc"), title: "Global Leaders in Corrosion Control Solutions",
+    credit: "https://unsplash.com/photos/Ej2FQy1W7z4" },
+  { img: UNSPLASH("photo-1562237548-1af9481f035a"), title: "Engineered Preservation for Capital Assets & Equipment",
+    credit: "https://unsplash.com/photos/5YnMFzGwdMQ" },
+  { img: UNSPLASH("photo-1582870355403-a7a69a3083d3"), title: "Stop Corrosion Before It Starts.",
+    credit: "https://unsplash.com/photos/aO2NftwlCwc" },
+  { img: UNSPLASH("photo-1653280662710-1cac52cde6d7"), title: "MCI® — Longer-Lasting Concrete for the Gulf.",
+    credit: "https://unsplash.com/photos/YoQjyA44DL4" },
+];
+
 const IMAGES = {
   logo:            "2019/08/Cortec-Middle-East-logo-notagline.png",
   logoFooter:      "2019/05/Cortec-Middle-East-logo.png",
@@ -56,6 +70,7 @@ const CLIENT_LOGOS = ["Alstom","Arab","Arabian-Drilling-Co","Babcock","Baker-Hug
 
 function img(keyOrPath){
   const path = IMAGES[keyOrPath] || keyOrPath;
+  if (/^https?:\/\//.test(path)) return path;   // full URLs (e.g. Unsplash) are used as-is
   return IMG_BASE === "local" ? "assets/images/" + path.split("/").pop() : REMOTE + path;
 }
 
