@@ -1,0 +1,104 @@
+/* =====================================================================
+   Cortec® Middle East brand layer — from "Cortec Middle East – Phase 1"
+   brand guidelines (The Brand Company, 2026).
+   Colours : Cortec Green #009E58 · Core Charcoal #2B2B2B · Ash Gray #D8D8D8
+   Type    : Zalando Sans Expanded (headlines) · Montserrat (body) · Verdana fallback
+   Motif   : black-and-white industrial photography over a green gradient,
+             one large rounded corner, the two-arrow "O" mark.
+   Loaded last on every page so it overrides style.css.
+   ===================================================================== */
+:root{
+  --green:#009e58; --green-d:#007d45; --green-l:#46d391;
+  --ink:#2b2b2b; --ink-2:#4a4a4a; --muted:#6f6f6f; --line:#e3e3e3;
+  --soft:#f3f3f3; --soft-2:#ececec; --ash:#d8d8d8; --navy:#1f1f1f; --accent:#e2f4ea;
+  --brand-grad:linear-gradient(155deg,#05472a 0%,#009e58 55%,#3fd391 100%);
+  --head:"Zalando Sans Expanded",Verdana,sans-serif;
+  --body:Montserrat,Verdana,sans-serif;
+}
+body{font-family:var(--body)}
+h1,h2,h3,h4,.stat b,.nums b,.card .code,.pdp-main .code,.testi blockquote,.cert-grid div,
+.spec-bar h3,.spec-price,.feat h3,.coll h3,.show-body h3,.post h4,.post-feat h3,.drawer-head h3,.sample h2{font-family:var(--head)}
+h1,h2{font-weight:400;letter-spacing:-.015em}
+h3,h4{font-weight:500;letter-spacing:-.01em}
+.cert-grid span,.stat span,.nums span{font-family:var(--body)}
+.card h3{font-family:var(--body);font-weight:600;letter-spacing:0}
+.eyebrow{font-family:var(--body);font-weight:600;letter-spacing:.14em;color:var(--green)}
+.sec-head h2{font-size:clamp(26px,3vw,42px)}
+.btn{font-family:var(--body)}
+.btn-dark{background:var(--ink)} .btn-dark:hover{background:var(--green)}
+
+/* header */
+.announce{background:var(--ink);color:#cfcfcf;letter-spacing:.02em}
+.announce b{color:var(--green-l)}
+.logo img{height:42px}
+.nav-links a.active{box-shadow:inset 0 -2px 0 var(--green)}
+.cart-btn{background:var(--ink)} .cart-btn .count{background:var(--green)}
+
+/* hero: B&W industry on the brand green, one big rounded corner */
+.hero{background:var(--brand-grad);border-radius:24px 24px clamp(90px,15vw,260px) 24px}
+.hero .slide{filter:grayscale(1) contrast(1.15) brightness(1.02);mix-blend-mode:multiply}
+.hero::after{background:
+  linear-gradient(90deg,rgba(26,26,26,.94) 0%,rgba(26,26,26,.78) 34%,rgba(26,26,26,.18) 66%,rgba(26,26,26,0) 100%),
+  linear-gradient(0deg,rgba(26,26,26,.5) 0%,rgba(26,26,26,0) 38%)}
+.hero h1{font-size:clamp(32px,4.4vw,62px);line-height:1.06;max-width:760px}
+.hero p{color:#d6d6d6}
+.badge i{background:var(--green-l);box-shadow:0 0 0 4px rgba(0,158,88,.35)}
+.hero-dots{left:clamp(20px,4vw,56px);right:auto}.hero-dots button.on{background:var(--green-l)}
+.stat{background:rgba(20,20,20,.38);border-color:rgba(255,255,255,.16)}
+.stat b{font-weight:300;font-size:clamp(30px,3vw,44px);color:#fff;letter-spacing:-.02em}
+.stat span{color:#cfcfcf}
+.hero-mark{position:absolute;z-index:2;right:clamp(20px,4vw,56px);top:clamp(20px,4vw,48px);width:clamp(56px,6vw,84px);opacity:.95;
+  filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.hero-mark img{width:100%;display:block;animation:markpulse 3.2s ease-in-out infinite}
+@keyframes markpulse{50%{transform:scale(1.06)}}
+.hero-tag{font-family:var(--body);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--green-l);margin-bottom:14px}
+
+/* who we are: duotone */
+.parallax{background-color:var(--green);background-blend-mode:luminosity;border-radius:24px clamp(80px,12vw,200px) 24px 24px}
+.parallax::before{background:linear-gradient(90deg,rgba(26,26,26,.95) 0%,rgba(26,26,26,.82) 48%,rgba(0,90,50,.35) 100%)}
+.parallax .eyebrow,.show-body .eyebrow,.spec-bar .eyebrow{color:var(--green-l)!important}
+.nums b{font-weight:300;color:#fff}
+.nums div{background:rgba(255,255,255,.06)}
+
+/* positioning cards (replaces "Why Cortec" features) */
+.feat{background:#fff;border:1px solid var(--line);border-radius:22px 22px 70px 22px;transition:.35s}
+.feat:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-4px)}
+.feat:hover p{color:#cfcfcf}
+.feat .ic{background:none;width:auto;height:auto;font-family:var(--head);font-weight:300;font-size:46px;color:var(--green);justify-content:start}
+.feat h3{font-size:30px;font-weight:400;margin:38px 0 10px}
+
+/* sections & surfaces */
+.coll{border-radius:22px 22px 22px 90px}
+.show{background:var(--ink)}
+.show-body li::before{background:var(--green)}
+.sample{background:var(--accent)}
+.testi{background:var(--soft)}
+.cert-grid div{font-weight:500}
+.stage{border-radius:28px 28px 28px clamp(70px,10vw,160px)}
+.spec-bar{background:var(--ink)}
+.spec-index{color:var(--green-l);border-color:#444}
+.spec-bar .btn-dark{background:var(--green)}
+.stage-glow{background:radial-gradient(circle,rgba(0,158,88,.22) 0%,rgba(0,158,88,.08) 40%,transparent 68%)}
+.sku-tag{background:var(--ink)} .sku-tag::after{border-top-color:var(--ink)} .sku-tag em{color:var(--green-l)}
+.card .media.photo{background:radial-gradient(90% 80% at 50% 38%,#ffffff 0%,#f1f1f1 62%,#e4e4e4 100%)}
+.peek .ind,.card .use-chip{color:var(--green-l)}
+.card .ring{background:conic-gradient(from 0deg,transparent 0 55%,rgba(70,211,145,.95) 70%,transparent 85%)}
+.card .disc{box-shadow:0 18px 40px -10px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.18),0 0 40px rgba(0,158,88,.5)}
+.page-hero{background-color:var(--green);background-blend-mode:luminosity;border-radius:24px 24px clamp(70px,12vw,200px) 24px}
+.page-hero::before{background:linear-gradient(90deg,rgba(26,26,26,.94),rgba(26,26,26,.55) 60%,rgba(0,90,50,.2))}
+.chip.on,.side button.on{background:var(--ink);border-color:var(--ink)}
+.info-card{background:var(--ink)}
+.info-card div{border-color:#3d3d3d}
+
+/* footer */
+footer{background:var(--ink);color:#cfcfcf;border-radius:24px clamp(70px,10vw,160px) 24px 24px}
+.foot-top{border-color:#3d3d3d}
+.foot-logo{background:none;padding:0;height:58px}
+.news{background:#363636}
+.news button{background:var(--green)}
+.foot-bot{color:#8f8f8f}
+.big-word{font-family:var(--head);font-weight:300;letter-spacing:-.02em;color:#383838;font-size:clamp(34px,8.5vw,140px);line-height:1}
+.big-word em{font-style:normal;color:var(--green)}
+
+.toast i{color:var(--green-l)}
+::selection{background:var(--green);color:#fff}

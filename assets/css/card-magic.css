@@ -1,0 +1,95 @@
+/* ================= Product card hover "magic" =================
+   On hover: an "after image" (the product's industry in action) fades in,
+   the product lifts with a green glow and a protective ring, the card tilts
+   toward the mouse with a moving shine, and a quick-info panel slides up. */
+
+.card .media{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;will-change:transform}
+.card:hover .media{box-shadow:0 30px 60px -28px rgba(43,43,43,.55)}
+.card .media.tilting{transition:transform .12s linear,box-shadow .5s}
+
+/* after image */
+.card .after{position:absolute;inset:0;z-index:1;background:#1f1f1f center/cover;opacity:0;transform:scale(1.18);
+  transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card .after{filter:contrast(1.08) saturate(1.18) brightness(1.03)}
+.card .after::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,26,26,.18) 0%,rgba(26,26,26,0) 22%,rgba(26,26,26,0) 42%,rgba(26,26,26,.62) 68%,rgba(26,26,26,.93) 100%)}
+.card:hover .after{opacity:1;transform:scale(1.02);animation:kenburns 9s ease-in-out .6s infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.card .use-chip{position:absolute;z-index:6;left:16px;top:16px;font-size:12px;font-weight:700;color:#fff;
+  background:rgba(43,43,43,.55);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);
+  padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:.4s .1s}
+.card .use-chip{color:#46d391}
+.card:hover .use-chip{opacity:1;transform:none}
+.card:hover .tag{opacity:0}
+.card .tag{transition:opacity .3s}
+
+/* layering */
+.card .media img{position:relative;z-index:0}
+.card .media.photo img{z-index:3;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s}
+.card .media::after{z-index:1}
+.card .tag{z-index:6}
+
+/* photo products: lift + glow */
+.card .media.photo img{transform-origin:50% 50%}
+.card:hover .media.photo img{transform:translate(30%,-31%) scale(.36);
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+/* category-photo products: let the after image take over */
+.card:hover .media:not(.photo) img{opacity:0;transform:scale(1.1)}
+.card .media:not(.photo) img{transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card .media:not(.photo) .code{z-index:4}
+.card:hover .media:not(.photo) .code{opacity:1;transform:none;bottom:auto;top:58px}
+
+/* protective ring */
+.card .ring{position:absolute;z-index:2;left:80%;top:19%;width:34%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 55%,rgba(70,211,145,.9) 70%,transparent 85%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.card .disc{position:absolute;z-index:2;left:80%;top:19%;width:30%;aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.5);opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#ffffff,#eef3f6 60%,#d9e2ea);
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.18),0 0 40px rgba(0,158,88,.45);
+  transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .disc{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.card .media:not(.photo) .disc{display:none}
+.card:hover .ring{opacity:1;transform:translate(-50%,-50%) scale(1);animation:ringspin 4s linear infinite}
+@keyframes ringspin{to{transform:translate(-50%,-50%) scale(1) rotate(360deg)}}
+.card .media:not(.photo) .ring{display:none}
+
+/* moving shine */
+.card .glare{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.28),transparent 42%);mix-blend-mode:soft-light}
+.card:hover .glare{opacity:1}
+
+/* quick-info panel */
+.card .peek{position:absolute;z-index:5;left:14px;right:14px;bottom:14px;color:#fff;
+  opacity:0;transform:translateY(24px);transition:opacity .45s .05s,transform .55s cubic-bezier(.2,.8,.2,1) .05s}
+.card:hover .peek{opacity:1;transform:none}
+.peek .why{font-size:13px;line-height:1.45;color:#e0e0e0;margin-bottom:10px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.peek .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.peek .chips span{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.peek .acts{display:flex;gap:8px}
+.peek .acts button,.peek .acts span{flex:1;display:flex;align-items:center;justify-content:center;
+  border-radius:999px;padding:11px 10px;font-size:13px;font-weight:600;transition:.2s}
+.peek .add{background:var(--green);color:#fff}
+.peek .add:hover{background:var(--green-d)}
+.peek .more{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.peek .more:hover{background:#fff;color:var(--ink)}
+.peek .ind{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#46d391;margin-bottom:6px}
+
+/* the old single button is replaced by the panel */
+.card .quick{display:none}
+
+/* touch screens: no hover, keep cards calm */
+@media (hover:none){
+  .card .after,.card .ring,.card .disc,.card .glare,.card .peek,.card .use-chip{display:none}
+  .card .media{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .card .media,.card .after,.card .peek,.card .media img{transition:none}
+  .card:hover .ring{animation:none}
+}
